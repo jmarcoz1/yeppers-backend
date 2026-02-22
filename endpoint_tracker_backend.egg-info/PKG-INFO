@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: endpoint-tracker-backend
+Version: 0.1.0
+Summary: Endpoint tracker API
+Requires-Python: >=3.12
+Requires-Dist: alembic>=1.13.2
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: email-validator>=2.2.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: jsonschema>=4.23.0
+Requires-Dist: pydantic-settings>=2.4.0
+Requires-Dist: python-jose[cryptography]>=3.3.0
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: pyyaml>=6.0.2
+Requires-Dist: sqlmodel>=0.0.22
+Requires-Dist: uvicorn[standard]>=0.30.6
+Requires-Dist: psycopg[binary,pool]>=3.3.2
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3.2; extra == "dev"
+Requires-Dist: pytest-asyncio>=0.24.0; extra == "dev"
+Requires-Dist: ruff>=0.6.2; extra == "dev"

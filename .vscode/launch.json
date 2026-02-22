@@ -1,0 +1,139 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "tests",
+                "-v"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "ENVIRONMENT": "local",
+                "PYTHONPATH": "${workspaceFolder}",
+                "DB_URL": "127.0.0.1",
+                "DB_PORT": "5433",
+                "DB_APP_USERNAME": "sa",
+                "DB_APP_PASS": "root",
+                "IS_KUBE_PATH": "true",
+                "IS_CLOUDSQL_PATH": "true",
+                "KUBECONFIG_IFISA_GKE_ITG_DEVOPS": "/Users/jmarcarr/.config/ifisa/kubede-new",
+                "SA_JSON_WEB_MAIN": "/Users/jmarcarr/.config/ifisa/csqldev",
+            }
+        },
+        {
+            "name": "LOCAL: launch ifisa",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "ifisa.main.boot.main:app",
+                "--reload"
+            ],
+            "justMyCode": false,
+            "jinja": true,
+            "env": {
+                "AUTOMATA_TOKEN": "ABCD",
+                "DB_URL": "127.0.0.1:15432",
+                "DB_APP_USERNAME": "sa",
+                "DB_APP_PASS": "root",
+                "DB_ADM_USERNAME": "sa",
+                "DB_ADM_PASS": "root",
+            }
+        },
+        {
+            "name": "LOCAL: ifisa create migration",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "alembic",
+            "args": [
+                "-c", 
+                "ifisa/main/driven/postgres_repository/config/alembic.ini", 
+                "revision", 
+                "--autogenerate", 
+                "-m", 
+                "${input:migrationMessage}"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "ENVIRONMENT": "local",
+                "DB_URL": "127.0.0.1:65432",
+                "DB_PORT": "5433",
+                "DB_APP_USERNAME": "sa",
+                "DB_APP_PASS": "root",
+                "DB_ADM_USERNAME": "sa",
+                "DB_ADM_PASS": "root",
+                "BATCH_NUMBER": "8",
+                "PAUSE_BETWEEN_BATCHES": "120",
+                "DATABASE_NAME": "ifisa-main",
+
+            }
+        },
+        {
+            "name": "LOCAL: undo last migration",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "alembic",
+            "args": [
+                "-c", 
+                "ifisa/main/driven/postgres_repository/config/alembic.ini", 
+                "downgrade", 
+                "-1"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "ENVIRONMENT": "local",
+                "DB_URL": "127.0.0.1",
+                "DB_PORT": "5433",
+                "DB_APP_USERNAME": "sa",
+                "DB_APP_PASS": "root",
+                "DB_ADM_USERNAME": "sa",
+                "DB_ADM_PASS": "root"
+            }
+        },
+        {
+            "name": "LOCAL: ifisa apply migration",  
+            "type": "debugpy",
+            "request": "launch",
+            "module": "alembic",
+            "args": [
+                "-c", 
+                "ifisa/main/driven/postgres_repository/config/alembic.ini", 
+                "upgrade", 
+                "head"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "env": {
+                "ENVIRONMENT": "pre",
+                "DB_URL": "127.0.0.1:65432",
+                "DB_PORT": "5433",
+                "DB_APP_USERNAME": "sa",
+                "DB_APP_PASS": "root",
+                "DB_ADM_USERNAME": "sa",
+                "DB_ADM_PASS": "root",
+                "BATCH_NUMBER": "8",
+                "PAUSE_BETWEEN_BATCHES": "120"
+            }
+        },
+    ],
+    "inputs": [
+        {
+            "id": "migrationMessage",
+            "type": "promptString",
+            "description": "Migration message (e.g. 'add_user_table')",
+            "default": "migration"
+        },
+        {
+            "id": "revision",
+            "type": "promptString",
+            "description": "Revert ID"
+        }
+    ]
+}
